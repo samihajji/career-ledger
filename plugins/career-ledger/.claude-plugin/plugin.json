@@ -1,0 +1,13 @@
+{
+  "name": "career-ledger",
+  "version": "0.1.0",
+  "description": "Log accomplishments and skills from your git history and notes, catch up on years of unrecorded work, and refresh your CV from the record.",
+  "author": {
+    "name": "samihajji",
+    "url": "https://github.com/samihajji"
+  },
+  "homepage": "https://github.com/samihajji/career-ledger",
+  "repository": "https://github.com/samihajji/career-ledger",
+  "license": "MIT",
+  "keywords": ["cv", "resume", "career", "brag-document", "accomplishments", "skills"]
+}

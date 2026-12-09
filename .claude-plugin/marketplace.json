@@ -1,0 +1,16 @@
+{
+  "name": "career-ledger",
+  "owner": {
+    "name": "samihajji",
+    "url": "https://github.com/samihajji"
+  },
+  "description": "Keep an evidence-backed record of your work as it happens, and turn it into an up-to-date CV.",
+  "plugins": [
+    {
+      "name": "career-ledger",
+      "source": "./plugins/career-ledger",
+      "description": "Log accomplishments and skills from your git history and notes, catch up on years of unrecorded work, and refresh your CV from the record.",
+      "category": "productivity"
+    }
+  ]
+}
