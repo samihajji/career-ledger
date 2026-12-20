@@ -68,4 +68,6 @@ added. Don't move the CV-SYNC marker.
 ## 5. Report back
 
 Summarize: how many repositories and commits were read, candidates found, entries written,
-skill areas created or raised. End by suggesting `/career-ledger:update-cv <path to CV>`.
+skill areas created or raised. If `accomplishments/PRIORITIZED.md` exists, say it's now out of
+date. End by suggesting `/career-ledger:rank` to put the new entries in order, then
+`/career-ledger:update-cv <path to CV>`.

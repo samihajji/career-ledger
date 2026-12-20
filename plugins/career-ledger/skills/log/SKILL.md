@@ -70,3 +70,7 @@ Several separate pieces of work → several accomplishment files. Don't merge un
 In a few lines: the files created or changed, any skill level raised and on what evidence,
 and anything left out because it lacked evidence. If the ledger is a git repository, offer
 to commit the changes.
+
+If `accomplishments/PRIORITIZED.md` exists and this run added an accomplishment or changed
+one's status, say that the ranking is out of date and suggest `/career-ledger:rank`. Don't
+re-rank here.
