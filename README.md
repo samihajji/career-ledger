@@ -27,6 +27,7 @@ the work that proves it. The CV becomes a view of the ledger, and stops being a 
 | `/career-ledger:setup` | Creates your ledger (default `~/career-ledger`) and learns your git identities |
 | `/career-ledger:catch-up [since]` | **For procrastinators.** Sweeps your repositories' history since a date, clusters commits into candidate accomplishments, asks which matter, and writes them up. Also takes reviews, kudos and tickets |
 | `/career-ledger:log [what you did]` | After finishing something: records it from your words, the repository you're in, and its notes |
+| `/career-ledger:rank [target role]` | Ranks your accomplishments in tiers by weight and CV relevance, shows what moved since last time and why, and saves the order you approve. `log` and `catch-up` tell you when it's out of date |
 | `/career-ledger:update-cv <cv file> [target role]` | Compares your CV with what's new in the ledger, proposes additions, rewrites and removals, and applies the ones you approve to a **dated copy** |
 
 A typical first session:
@@ -34,6 +35,7 @@ A typical first session:
 ```text
 /career-ledger:setup
 /career-ledger:catch-up when I joined
+/career-ledger:rank
 /career-ledger:update-cv ~/Documents/cv.docx
 ```
 
@@ -65,6 +67,7 @@ claude plugin install career-ledger@career-ledger
   CHANGELOG.md         every update, with a CV-SYNC marker: what's above it is new to the CV
   profile/             summary.md (positioning, intro drafts) · timeline.md (roles)
   accomplishments/     <employer>/YYYY-MM-DD-<slug>.md, one per piece of work
+                       PRIORITIZED.md: the same entries ranked in tiers (from rank)
   skills/              <area>.md, sub-skills with level, last used, and evidence links
   _templates/          shapes for new entries
 ```
