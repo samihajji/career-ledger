@@ -11,6 +11,7 @@ It's maintained by the `career-ledger` Claude Code plugin:
 |---|---|
 | `/career-ledger:log [context]` | Records new work or learning, from the prompt and the project you run it in |
 | `/career-ledger:catch-up [since]` | Backfills months or years of unrecorded work from git history and notes |
+| `/career-ledger:rank [target role]` | Ranks the accomplishments in tiers by weight and CV relevance, and re-ranks them as they change |
 | `/career-ledger:update-cv <cv file>` | Refreshes a **copy** of the CV with what's new in the ledger since the last sync |
 
 ## Owner
@@ -30,6 +31,7 @@ profile/
   timeline.md        roles: employer, title, dates, scope
 accomplishments/
   README.md          index of every accomplishment, newest first
+  PRIORITIZED.md     the same entries ranked in tiers (created by rank)
   <employer>/YYYY-MM-DD-<slug>.md
 skills/
   README.md          skills matrix: area, highest level, last used

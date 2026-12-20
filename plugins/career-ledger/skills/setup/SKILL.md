@@ -57,5 +57,7 @@ Tell the user, briefly:
   they never recorded (it reads their git history and notes and proposes entries);
 - that `/career-ledger:log` from any project, after finishing a piece of work, keeps it
   current from then on;
+- that `/career-ledger:rank` orders their accomplishments by what to lead with, once there
+  are a few;
 - that `/career-ledger:update-cv <path to CV>` refreshes a copy of their CV whenever they
   want.
