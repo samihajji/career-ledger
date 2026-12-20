@@ -1,7 +1,7 @@
 ---
 name: update-cv
-description: Refresh a CV or résumé from the career ledger. Compares a copy of the CV with what the ledger holds (especially entries added since the last CV sync), proposes additions, rewrites and removals, and applies the approved ones to a new copy, never the original, then keeps refining that copy in conversation. Use when the user wants to update, refresh or tailor their CV or résumé, or asks whether their CV is out of date.
-argument-hint: "<path to CV> [target role or job ad, optional]"
+description: Refresh a CV or résumé from the career ledger. Compares a copy of the CV with what the ledger holds (especially entries added since the last CV sync), proposes additions, rewrites and removals, and applies the approved ones to a new copy, never the original, then keeps refining that copy in conversation. Use when the user wants to update, refresh or tailor their CV or résumé, or asks whether their CV is out of date, or to revise a CV copy it made earlier.
+argument-hint: "<path to CV> [target role, job ad, or what to change]"
 ---
 
 # Update a CV from the ledger
@@ -21,6 +21,14 @@ the changes with the user, and write them to a **new copy**.
     as Markdown (or the format the user prefers) and say so.
 - **Optional target:** a role, or a job ad pasted or given as a file. With one, order and
   emphasis favour what it asks for, without dropping true and strong material.
+- **Or a change request**, for a copy this skill wrote earlier (one named in a
+  "CV updated" or "CV revised" entry of `CHANGELOG.md`), e.g.
+  `/career-ledger:update-cv ~/cv-2026-03-14.docx make the summary broader`. Then skip
+  steps 2–3 and go straight to step 4:
+  - if it's the copy named in the `CV-SYNC` marker, offer to edit it in place, and do so
+    only if the user agrees; otherwise, or if they decline, write a new dated copy of it;
+  - the user's original CV is still never touched;
+  - if the ledger has entries above the marker, mention them and offer the full update.
 
 ## 1. Read both sides
 
@@ -93,6 +101,10 @@ In the ledger's `CHANGELOG.md`:
    `<!-- CV-SYNC: YYYY-MM-DD, <copy file name> -->`.
 
 The next run then shows only what's newer.
+
+When a change request revised an earlier copy (step 0), add a dated entry "CV revised:
+<file name>" instead, listing the revisions. Leave the marker where it is, unless the
+revision brought in ledger material from above it: then move it as in point 2.
 
 ## 6. Report back
 
