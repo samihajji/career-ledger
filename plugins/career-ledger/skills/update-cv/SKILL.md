@@ -31,7 +31,10 @@ the changes with the user, and write them to a **new copy**.
      the marker says "never synced", the whole ledger is new to the CV;
    - those accomplishments' `CV bullets (draft)`;
    - `skills/README.md` and the skill files: levels and last-used dates;
-   - `profile/summary.md` and `profile/timeline.md`.
+   - `profile/summary.md` and `profile/timeline.md`;
+   - `accomplishments/PRIORITIZED.md`, if it exists: the agreed order of what to lead with.
+     If its `Last ranked` date is older than the newest `CHANGELOG.md` entry, tell the user
+     and suggest `/career-ledger:rank` first.
 
 ## 2. Build the diff
 
@@ -43,6 +46,9 @@ Show the user one list, grouped:
   learning X" that's now `proficient`, an ended role still marked "present").
 - **Consider removing:** old or weak lines that now crowd out stronger ones, given the length
   budget.
+
+With a ranking, the top tier leads each role section and is the last to be cut for length;
+lower tiers make room first.
 - **Summary/intro:** a proposed rewrite, using `profile/summary.md`.
 
 For each item, give the proposed CV text and the ledger file it comes from. Keep every
