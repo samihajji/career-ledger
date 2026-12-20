@@ -1,7 +1,7 @@
 ---
 name: update-cv
-description: Refresh a CV or résumé from the career ledger. Compares a copy of the CV with what the ledger holds (especially entries added since the last CV sync), proposes additions, rewrites and removals, and applies the approved ones to a new copy, never the original. Use when the user wants to update, refresh or tailor their CV or résumé, or asks whether their CV is out of date.
-argument-hint: "<path to CV> [target role or job ad, optional]"
+description: Refresh a CV or résumé from the career ledger. Compares a copy of the CV with what the ledger holds (especially entries added since the last CV sync), proposes additions, rewrites and removals, and applies the approved ones to a new copy, never the original, then keeps refining that copy in conversation. Use when the user wants to update, refresh or tailor their CV or résumé, or asks whether their CV is out of date, or to revise a CV copy it made earlier.
+argument-hint: "<path to CV> [target role, job ad, or what to change]"
 ---
 
 # Update a CV from the ledger
@@ -21,6 +21,14 @@ the changes with the user, and write them to a **new copy**.
     as Markdown (or the format the user prefers) and say so.
 - **Optional target:** a role, or a job ad pasted or given as a file. With one, order and
   emphasis favour what it asks for, without dropping true and strong material.
+- **Or a change request**, for a copy this skill wrote earlier (one named in a
+  "CV updated" or "CV revised" entry of `CHANGELOG.md`), e.g.
+  `/career-ledger:update-cv ~/cv-2026-03-14.docx make the summary broader`. Then skip
+  steps 2–3 and go straight to step 4:
+  - if it's the copy named in the `CV-SYNC` marker, offer to edit it in place, and do so
+    only if the user agrees; otherwise, or if they decline, write a new dated copy of it;
+  - the user's original CV is still never touched;
+  - if the ledger has entries above the marker, mention them and offer the full update.
 
 ## 1. Read both sides
 
@@ -68,19 +76,38 @@ they answer.**
   bullets into the right role rather than appending a block.
 - If the CV is generated (LaTeX, a script), offer to build it and check the output.
 
-## 4. Record the sync
+## 4. Revise in conversation
+
+The first copy is rarely the last. Keep going while the user asks for changes in plain
+words: "shorten the summary", "swap the second bullet for the migration one", "fit two
+pages", "tailor it to this ad", "make the margins wider".
+
+- Edit **the same dated copy**; don't make a new file per request.
+- For each request, show the changed lines before and after, then apply it.
+- Draw only on the ledger, with the same limits as step 2: public-safe, nothing beyond the
+  evidence, skill wording at the ledger's levels. If the ledger can't support a request
+  ("add a number for X"), say what's missing and suggest `/career-ledger:log`; never invent it.
+- Keep a short list of the revisions for the record.
+- When the user is done, rebuild or re-export if the CV is generated, and check the length.
+
+## 5. Record the sync
 
 In the ledger's `CHANGELOG.md`:
 
 1. Add a dated entry at the top: "CV updated: <copy file name>", with what was applied and
-   anything deliberately left out.
+   anything deliberately left out. Add the step 4 revisions under it as `Revised: …` lines;
+   they don't need an entry of their own.
 2. Move the `CV-SYNC` marker to sit **directly below that entry**, and set its text to
    `<!-- CV-SYNC: YYYY-MM-DD, <copy file name> -->`.
 
 The next run then shows only what's newer.
 
-## 5. Report back
+When a change request revised an earlier copy (step 0), add a dated entry "CV revised:
+<file name>" instead, listing the revisions. Leave the marker where it is, unless the
+revision brought in ledger material from above it: then move it as in point 2.
 
-Give the path of the new copy, a short list of what changed, and anything that needs the
+## 6. Report back
+
+Give the path of the new copy, a short list of what changed (revisions included), and anything that needs the
 user's attention (a page-length overflow, a claim they should double-check, a gap the ledger
 can't fill yet).

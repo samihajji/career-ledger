@@ -1,6 +1,6 @@
 {
   "name": "career-ledger",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Log accomplishments and skills from your git history and notes, catch up on years of unrecorded work, and refresh your CV from the record.",
   "author": {
     "name": "samihajji",
