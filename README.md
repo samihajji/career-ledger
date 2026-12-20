@@ -28,7 +28,7 @@ the work that proves it. The CV becomes a view of the ledger, and stops being a 
 | `/career-ledger:catch-up [since]` | **For procrastinators.** Sweeps your repositories' history since a date, clusters commits into candidate accomplishments, asks which matter, and writes them up. Also takes reviews, kudos and tickets |
 | `/career-ledger:log [what you did]` | After finishing something: records it from your words, the repository you're in, and its notes |
 | `/career-ledger:rank [target role]` | Ranks your accomplishments in tiers by weight and CV relevance, shows what moved since last time and why, and saves the order you approve. `log` and `catch-up` tell you when it's out of date |
-| `/career-ledger:update-cv <cv file> [target role]` | Compares your CV with what's new in the ledger, proposes additions, rewrites and removals, and applies the ones you approve to a **dated copy** |
+| `/career-ledger:update-cv <cv file> [target role]` | Compares your CV with what's new in the ledger, proposes additions, rewrites and removals, and applies the ones you approve to a **dated copy**, then keeps refining that copy as you ask in plain words. Later, name a copy and what to change to revise it again |
 
 A typical first session:
 
@@ -37,6 +37,14 @@ A typical first session:
 /career-ledger:catch-up when I joined
 /career-ledger:rank
 /career-ledger:update-cv ~/Documents/cv.docx
+```
+
+Once the copy is written, keep talking to it: "shorten the summary", "fit two pages",
+"tailor it to this job ad". Each change is shown before it's applied, and nothing goes in
+that the ledger can't back. Days later, pick up where you left off:
+
+```text
+/career-ledger:update-cv ~/Documents/cv-2026-03-14.docx make the summary broader
 ```
 
 After that, run `/career-ledger:log` whenever you finish something worth remembering. It
